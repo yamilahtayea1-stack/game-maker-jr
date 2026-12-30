@@ -2759,11 +2759,11 @@ textarea{width:100%;font-family:Sarabun;font-size:15px;border:2px solid #e9dcff;
 .ai15 .lgr{right:6cqw!important;top:5cqw!important}
 .ai16 .bdg{position:absolute;left:5.5cqw;bottom:6cqw;width:11cqw;z-index:2}.ai16 .bdg svg{width:100%}.ai16 .bdg .bt{position:absolute;left:0;right:0;top:3.1cqw;text-align:center;font-family:Mitr;font-size:1.05cqw;line-height:1.35;color:#fde68a}
 .ai16 .lgc{position:relative}.ai16 .in{position:relative}
-</style><style id="pgst">@page{size:A4 landscape;margin:0}</style></head><body>
+.me.lo{margin-left:6px;background:#fee2e2!important;color:#b91c1c!important}</style><style id="pgst">@page{size:A4 landscape;margin:0}</style></head><body>
 <div class="sky"></div><div class="floaty" id="floaty"></div>
 <header><div class="logo" onclick="tab('home')">🕹️ <span id="lg">เกมเมกเกอร์ <b>จูเนียร์</b></span></div>
 <nav><button data-t="home" class="on"><i>🏠</i><span class="nl">หน้าแรก</span><span class="ns">หน้าแรก</span></button><button data-t="make"><i>🎮</i><span class="nl">สร้างเกม</span><span class="ns">สร้างเกม</span></button><button data-t="gal"><i>🖼️</i><span class="nl">แกลเลอรี</span><span class="ns">แกลเลอรี</span></button><button data-t="prm"><i>📜</i><span class="nl">คลัง Prompt</span><span class="ns">Prompt</span></button><button data-t="eval"><i>📝</i><span class="nl">ประเมิน & เกียรติบัตร</span><span class="ns">เกียรติบัตร</span></button><button data-t="admin"><i>🔐</i><span class="nl">ครู</span><span class="ns">ครู</span></button></nav>
-<button class="me hide" id="mebtn" onclick="openJoin(true)"></button><button class="snd" id="snd" title="เสียง">🔊</button></header>
+<button class="me hide" id="mebtn" onclick="openJoin(true)"></button><button class="me lo hide" id="lobtn" onclick="$('lomod').classList.remove('hide')" title="ออกจากระบบ">🚪 ออก</button><button class="snd" id="snd" title="เสียง">🔊</button></header>
 <main>
 <section id="v-home"><div class="hero"><h1 id="h1">เกมเมกเกอร์ <span>จูเนียร์</span></h1><p id="hsub">คิดคำถาม · เลือกเกม 70 แบบ · ชวนเพื่อนมาเล่น!</p>
 <div class="chips"><span class="chip">🎯 70 แบบเกม</span><span class="chip">📚 ครบ 8 กลุ่มสาระ</span><span class="chip">🧩 คำถาม 8 แบบ</span><span class="chip">🏅 เกียรติบัตร</span></div>
@@ -2834,6 +2834,7 @@ textarea{width:100%;font-family:Sarabun;font-size:15px;border:2px solid #e9dcff;
 </div></section>
 </main>
 <div id="printall" class="hide"></div><datalist id="schl"></datalist>
+<div class="jmod hide" id="lomod" style="z-index:9999"><div class="jbox" style="max-width:380px;text-align:center"><div style="font-size:54px">🚪</div><h2 style="font-family:Mitr;color:#6d28d9;margin:4px 0">ออกจากระบบใช่ไหม?</h2><p style="color:#64748b;margin:6px 0 14px">ข้อมูลของคนนี้ในเครื่องจะถูกล้าง<br>เพื่อให้เพื่อนคนต่อไปลงชื่อใช้งานได้<br><small>(เกมที่ส่งเข้าแกลเลอรีแล้วยังอยู่ครบ)</small></p><div style="display:flex;gap:8px"><button class="btn sm" style="flex:1;background:#eee;color:#333" onclick="$('lomod').classList.add('hide')">ยกเลิก</button><button class="btn y sm" style="flex:1" onclick="stuLogout()">ออกจากระบบ</button></div></div></div>
 <div class="jmod hide" id="jmod"><div class="jbox"><button class="jx" onclick="jview()" title="ปิด">✕</button><div class="jhd"><div class="jic">🎮</div><h2>ลงชื่อเข้าร่วมกิจกรรม</h2><p id="jsub">กรอกข้อมูลก่อนเริ่มสร้างเกมนะ</p></div>
 <label>ชื่อ-สกุล</label><input id="jnm" maxlength="50" placeholder="เช่น เด็กหญิงอามีนา ใจดี">
 <label>โรงเรียน</label><select id="jsc"></select><input id="jsc2" class="hide" maxlength="60" placeholder="พิมพ์ชื่อโรงเรียน" style="margin-top:6px">
@@ -3298,8 +3299,9 @@ let ME=store.get('gf2me',{});
 function meInit(){const sl=CFG.schools||[];$('schl').innerHTML=sl.map(x=>`<option value="${esc(x)}">`).join('');
  $('jsc').innerHTML='<option value="">— เลือกโรงเรียน —</option>'+sl.map(x=>`<option>${esc(x)}</option>`).join('')+'<option value="__o">อื่น ๆ (พิมพ์เอง)</option>';if(!sl.length){$('jsc').classList.add('hide');$('jsc2').classList.remove('hide')}else{$('jsc').classList.remove('hide');$('jsc2').classList.add('hide')}
  $('jgr').innerHTML='<option value="">— เลือก —</option>'+(CFG.grades||[]).map(g=>`<option>${esc(g)}</option>`).join('');$('jcode').classList.toggle('hide',!CFG.requireCode);
- $('mebtn').classList.toggle('hide',!ME.name);$('mebtn').textContent='👤 '+(ME.name||'')+(ME.grade?' · '+ME.grade:'');drawEvalForm();prefillMe();
+ $('mebtn').classList.toggle('hide',!ME.name);$('lobtn').classList.toggle('hide',!ME.name);$('mebtn').textContent='👤 '+(ME.name||'')+(ME.grade?' · '+ME.grade:'');drawEvalForm();prefillMe();
  if(CFG.reqJoin!==false&&!ME.name&&!sessionStorage.getItem('gf2skip'))openJoin()}
+function stuLogout(){['gf2me','gf2made','gf2r2','gf2q','gf2stg','gf2g','gf2mode'].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('gf2skip');location.reload()}
 function openJoin(edit){$('jsub').textContent=edit?'แก้ไขข้อมูลของหนู':'กรอกข้อมูลก่อนเริ่มสร้างเกมนะ';$('jnm').value=ME.name||'';const sl=CFG.schools||[];if(ME.school&&sl.length&&!sl.includes(ME.school)){$('jsc').value='__o';$('jsc2').classList.remove('hide');$('jsc2').value=ME.school}else{$('jsc').value=ME.school||'';$('jsc2').value=sl.length?'':(ME.school||'')}$('jgr').value=ME.grade||'';$('jgd').value=ME.gender||'';$('je').textContent='';$('jmod').classList.remove('hide')}
 $('jsc').onchange=()=>$('jsc2').classList.toggle('hide',$('jsc').value!='__o');
 function jview(){sessionStorage.setItem('gf2skip','1');$('jmod').classList.add('hide')}
